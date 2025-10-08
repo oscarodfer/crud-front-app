@@ -9,12 +9,12 @@ export class Counter implements OnInit {
   counter: number = 0;
 
   ngOnInit(): void {
-    this.counter = sessionStorage.getItem('counter') ? Number(sessionStorage.getItem('counter')) : 0;
+    this.counter = localStorage.getItem('counter') ? Number(localStorage.getItem('counter')) : 0;
   }
   
 
   increment() {
     this.counter++;
-    sessionStorage.setItem('counter', this.counter.toString());
+    localStorage.setItem('counter', this.counter.toString());
   }
 }
