@@ -4,6 +4,7 @@
 
 @if (visible) {
   <h2> {{title}} </h2>
+  <div>Total: {{counter}}</div>
 
   @if (users != undefined && users.length > 0) {
     <table>
@@ -31,4 +32,4 @@
   <h2>Lo sentimos, la página no está disponible.</h2>
 }
 
-<app-counter></app-counter>
+<app-counter [title]="subtitle" (counterEmitter)="setCounter($event)"></app-counter>

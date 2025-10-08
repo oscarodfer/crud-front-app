@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 
 @Component({
   selector: 'app-counter',
@@ -7,14 +7,16 @@ import { Component, OnInit } from '@angular/core';
 })
 export class Counter implements OnInit {
   counter: number = 0;
+  @Input() title!: string;
+  @Output() counterEmitter: EventEmitter<number> = new EventEmitter();
 
   ngOnInit(): void {
-    this.counter = localStorage.getItem('counter') ? Number(localStorage.getItem('counter')) : 0;
+    this.counter = sessionStorage.getItem('counter') ? Number(sessionStorage.getItem('counter')) : 0;
   }
-  
 
   increment() {
     this.counter++;
-    localStorage.setItem('counter', this.counter.toString());
+    sessionStorage.setItem('counter', this.counter.toString());
+    this.counterEmitter.emit(this.counter);
   }
 }
