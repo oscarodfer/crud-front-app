@@ -9,5 +9,12 @@ import { CommonModule } from '@angular/common';
   styleUrl: './app.css'
 })
 export class App {
-  protected readonly title = signal('crud-front-app');
+  title: string = '¡Hola mundo Angular desde componente!';
+  users: string[] = ['María', 'Pedro', 'Juan', 'Ana'];
+  visible: boolean = false;
+
+  setVisible() {
+    this.visible = this.visible? false : true;
+    console.log('La variable visible ha cambiado. Se ha ejecutado setVisible() ' + this.visible);
+  }
 }
