@@ -1,10 +1,39 @@
-<div *ngIf="visible; else notEnabled">
-  <h2> {{title}} </h2>
-</div>
-
 <button (click)="setVisible()">
   {{visible? 'Ocultar' : 'Mostrar'}}
 </button>
+
+@if (visible) {
+  <h2> {{title}} </h2>
+
+  @if (users != undefined && users.length > 0) {
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Name</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (user of users; track $index) {
+          <tr>
+            <td> {{$index + 1}} </td>
+            <td> {{user}} </td>
+          </tr>
+        }  
+      </tbody>
+    </table>  
+  } 
+  @else {
+    <p>No existen registros en el sistema</p>
+  }  
+} 
+@else {
+  <h2>Lo sentimos, la página no está disponible.</h2>
+}
+
+<!-- <div *ngIf="visible; else notEnabled">
+  <h2> {{title}} </h2>
+</div>
 
 <div *ngIf="visible">
   <table *ngIf="(users != undefined && users.length > 0) else isEmpty;">
@@ -30,4 +59,4 @@
 
 <ng-template #notEnabled>
   <h2>Lo sentimos, la página no está disponible.</h2>
-</ng-template>
+</ng-template> -->
